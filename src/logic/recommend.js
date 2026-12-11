@@ -26,8 +26,18 @@ function pickFromPool(candidates, predicate, preferredTiers, usedIds) {
   return null;
 }
 
-export function recommend({ seedAlbum, allAlbums, preference = null, listenedIds = new Set()}) {
+export function recommend({ 
+  seedAlbum, 
+  allAlbums, 
+  preference = null, 
+  listenedIds = new Set(),
+}) {
+  if (!seedAlbum || !Array.isArray(allAlbums) || allAlbums.length === 0) {
+    return {recommendations: [], confidence: "low"};
+  }
   const candidates = getEligibleAlbums(allAlbums, seedAlbum, listenedIds);
+  const similarSet = new Set(seedAlbum.similarArtists ?? []);
+  const seedVibes = new Set(seedAlbum.vibes ?? []);
   const usedIds = new Set();
   const picks = [];
 
@@ -36,33 +46,98 @@ export function recommend({ seedAlbum, allAlbums, preference = null, listenedIds
     picks.push({ ...album, matchType });
   };
 
+  const isComboMatch = (album) =>
+    similarSet.has(album.artist) && album.genre === seedAlbum.genre;
+
+  const sharesVibe = (album) => 
+    (album.vibes ?? []).some((vibe) => seedVibes.has(vibe));
+
+  addPick(
+    pickFromPool(candidates, isComboMatch, ["high", "medium", "low"], usedIds),
+    "combo-genre-similar-artist"
+  );
+
   if (preference === "artist") {
-    const similarSet = new Set(seedAlbum.similarArtists ?? []);
     addPick(
-      pickFromPool(candidates, (a) => a.artist === seedAlbum.artist, ["high", "medium", "low"], usedIds),
+      pickFromPool(
+        candidates, 
+        (a) => a.artist === seedAlbum.artist,
+        ["high", "medium", "low"], 
+        usedIds
+      ),
       "same-artist"
     );
     addPick(
-      pickFromPool(candidates, (a) => similarSet.has(a.artist), ["medium", "high", "low"], usedIds),
+      pickFromPool(
+        candidates, 
+        (a) => similarSet.has(a.artist), 
+        ["medium", "high", "low"], 
+        usedIds
+      ),
       "similar-artist-mid"
     );
     addPick(
-      pickFromPool(candidates, (a) => similarSet.has(a.artist), ["low", "medium", "high"], usedIds),
+      pickFromPool(
+        candidates, 
+        (a) => similarSet.has(a.artist), 
+        ["low", "medium", "high"], 
+        usedIds
+      ),
       "similar-artist-deep"
     );
   } else if (preference === "genre") {
     for (const tier of ["high", "medium", "low"]) {
       addPick(
-        pickFromPool(candidates, (a) => a.genre === seedAlbum.genre, [tier], usedIds),
+        pickFromPool(
+          candidates, 
+          (a) => a.genre === seedAlbum.genre, 
+          [tier], 
+          usedIds
+        ),
         "exact-genre"
       );
     }
   } else if (preference === "vibe") {
-    const seedVibes = new Set(seedAlbum.vibes ?? []);
-    const sharesVibe = (a) => (a.vibes ?? []).some((v) => seedVibes.has(v));
     for (const tier of ["high", "medium", "low"]) {
-        addPick(pickFromPool(candidates, sharesVibe, [tier], usedIds), "shared-vibes");
+      addPick(
+        pickFromPool(
+          candidates, 
+          sharesVibe, 
+          [tier], 
+          usedIds
+        ), 
+        "shared-vibes"
+      );
     }
+  } else {
+    // balance pass when preference is null
+    addPick(
+      pickFromPool(
+        candidates,
+        (a) => similarSet.has(a.artist),
+        ["medium", "high", "low"],
+        usedIds,
+      ),
+      "similar-artist"
+    );
+    addPick(
+      pickFromPool(
+        candidates,
+        (a) => a.genre === seedAlbum.genre,
+        ["high", "medium", "low"],
+        usedIds
+      ),
+      "exact-genre"
+    );
+    addPick(
+      pickFromPool(
+        candidates,
+        sharesVibe,
+        ["medium", "low", "high"],
+        usedIds
+      ),
+      "shared-vibe"
+    );
   }
 
   // Fallback pass if fewer than 3 picks were found (or no preferences was null / "none")
@@ -82,7 +157,10 @@ export function recommend({ seedAlbum, allAlbums, preference = null, listenedIds
     }
   }
 
-  const directCount = picks.filter((p) => !p.matchType.startsWith("fallback")).length;
+  const directCount = picks.filter(
+    (p) => !p.matchType.startsWith("fallback")
+  ).length;
+
   const confidence = 
     picks.length === 3 && directCount === 3
     ? "High"

@@ -5,21 +5,34 @@ export default function RecommendationList({
   confidence,
   listenedIds,
   onToggleListened,
+  seedVibes = [],
 }) {
+  const confidenceLevel = (confidence || "low").toLowerCase();
+
   return (
-    <section aria-label="Recommendations">
-      <p>Confidence: {confidence}</p>
+    <section className="results-section" aria-label="Recommendations">
+      <div className="result-header">
+        <h2>Recommendations</h2>
+        <span
+          className={`confidence-badge confidence-badge--${confidenceLevel}`}
+        >
+          Confidence: {confidence}
+        </span>
+      </div>
 
       {recommendations.length === 0 ? (
-        <p>No recommendations available with current filters.</p>
+        <p className="empty-state">
+          No recommendations available with current filters
+        </p>
       ) : (
-        <ul>
+        <ul className="rec-grid">
           {recommendations.map((rec) => (
             <RecommendationCard
               key={rec.id}
               rec={rec}
               isListened={listenedIds.has(rec.id)}
               onToggleListened={onToggleListened}
+              seedVibes={seedVibes}
             />
           ))}
         </ul>

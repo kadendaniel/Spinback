@@ -3,6 +3,7 @@ import albums from "./data/albums.json"
 import { recommend } from "./logic/recommend";
 import ControlsBar from "./components/ControlsBar";
 import RecommendationList from "./components/RecommendationList";
+import "./App.css";
 
 export default function App() {
   const [selectedAlbumId, setSelectedAlbumId] = useState(albums[0]?.id ?? "");
@@ -34,8 +35,13 @@ export default function App() {
   }
 
   return (
-    <main>
-      <h1>Spinback</h1>
+    <main className="app-shell">
+      <header className="app-header">
+        <h1>Spinback</h1>
+        <p className="app-subtitle">
+          Pick a seed album and matching focus to explore next listens.
+        </p>
+      </header>
 
       <ControlsBar
         albums={albums}
@@ -43,6 +49,7 @@ export default function App() {
         onSelectAlbum={setSelectedAlbumId}
         preference={preference}
         onSelectPreference={setPreference}
+        listenedCount={listenedIds.size}
       />
 
       <RecommendationList
@@ -50,6 +57,7 @@ export default function App() {
         confidence={confidence}
         listenedIds={listenedIds}
         onToggleListened={handleToggleListened}
+        seedVibes={seedAlbum?.vibes ?? []}
       />
     </main>
   )

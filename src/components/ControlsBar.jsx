@@ -4,10 +4,11 @@ export default function ControlsBar({
   onSelectAlbum,
   preference,
   onSelectPreference,
+  listenedCount,
 }) {
   return (
-    <section aria-label="Recommendation controls">
-      <div>
+    <section className="controls-bar" aria-label="Recommendation controls">
+      <div className="control-group">
         <label htmlFor="seed-album">Seed Album</label>
         <select
           id="seed-album"
@@ -22,7 +23,7 @@ export default function ControlsBar({
         </select>
       </div>
 
-      <div>
+      <div className="control-group">
         <label htmlFor="preference">Preference</label>
         <select
           id="preference"
@@ -34,6 +35,11 @@ export default function ControlsBar({
           <option value="genre">Genre</option>
           <option value="vibe">Vibe</option>
         </select>
+      </div>
+
+      <div className="listened-summary" aria-live="polite">
+        <span>Listened:</span>
+        <strong>{listenedCount}</strong>
       </div>
     </section>
   );
