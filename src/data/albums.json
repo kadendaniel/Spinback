@@ -1,0 +1,162 @@
+[
+  {
+    "id": "alb-01",
+    "title": "In Rainbows",
+    "artist": "Radiohead",
+    "recognitionTier": "high",
+    "similarArtists": ["Thom Yorke", "Grizzly Bear", "Caribou"],
+    "genre": "alternative rock",
+    "vibes": ["atmospheric", "emotional", "late-night"],
+    "searchUrl": "https://open.spotify.com/search/In%20Rainbows%20Radiohead"
+  },
+  {
+    "id": "alb-02",
+    "title": "Kid A",
+    "artist": "Radiohead",
+    "recognitionTier": "high",
+    "similarArtists": ["Boards of Canada", "Thom Yorke", "Four Tet"],
+    "genre": "electronic rock",
+    "vibes": ["moody", "experimental", "late-night"],
+    "searchUrl": "https://open.spotify.com/search/Kid%20A%20Radiohead"
+  },
+  {
+    "id": "alb-03",
+    "title": "Veckatimest",
+    "artist": "Grizzly Bear",
+    "recognitionTier": "medium",
+    "similarArtists": ["Radiohead", "Fleet Foxes", "Local Natives"],
+    "genre": "alternative rock",
+    "vibes": ["warm", "emotional", "daytime"],
+    "searchUrl": "https://open.spotify.com/search/Veckatimest%20Grizzly%20Bear"
+  },
+  {
+    "id": "alb-04",
+    "title": "A Moon Shaped Pool",
+    "artist": "Radiohead",
+    "recognitionTier": "high",
+    "similarArtists": ["Nick Drake", "Big Thief", "Low"],
+    "genre": "alternative rock",
+    "vibes": ["melancholic", "intimate", "late-night"],
+    "searchUrl": "https://open.spotify.com/search/A%20Moon%20Shaped%20Pool%20Radiohead"
+  },
+  {
+    "id": "alb-05",
+    "title": "The Glow Pt. 2",
+    "artist": "The Microphones",
+    "recognitionTier": "low",
+    "similarArtists": ["Mount Eerie", "Neutral Milk Hotel", "Sparklehorse"],
+    "genre": "lo-fi indie",
+    "vibes": ["intimate", "melancholic", "raw"],
+    "searchUrl": "https://open.spotify.com/search/The%20Glow%20Pt.%202%20The%20Microphones"
+  },
+  {
+    "id": "alb-06",
+    "title": "Random Access Memories",
+    "artist": "Daft Punk",
+    "recognitionTier": "high",
+    "similarArtists": ["Justice", "Kaytranada", "Parcels"],
+    "genre": "electronic",
+    "vibes": ["groovy", "nostalgic", "upbeat"],
+    "searchUrl": "https://open.spotify.com/search/Random%20Access%20Memories%20Daft%20Punk"
+  },
+  {
+    "id": "alb-07",
+    "title": "99.9%",
+    "artist": "Kaytranada",
+    "recognitionTier": "medium",
+    "similarArtists": ["Daft Punk", "SG Lewis", "Lou Phelps"],
+    "genre": "electronic",
+    "vibes": ["groovy", "late-night", "smooth"],
+    "searchUrl": "https://open.spotify.com/search/99.9%25%20Kaytranada"
+  },
+  {
+    "id": "alb-08",
+    "title": "Keygen Church",
+    "artist": "Master Boot Record",
+    "recognitionTier": "low",
+    "similarArtists": ["Carpenter Brut", "Perturbator", "Dan Terminus"],
+    "genre": "electronic",
+    "vibes": ["driving", "intense", "retro"],
+    "searchUrl": "https://open.spotify.com/search/Keygen%20Church%20Master%20Boot%20Record"
+  },
+  {
+    "id": "alb-09",
+    "title": "Kind of Blue",
+    "artist": "Miles Davis",
+    "recognitionTier": "high",
+    "similarArtists": ["Bill Evans", "John Coltrane", "Wayne Shorter"],
+    "genre": "jazz",
+    "vibes": ["smooth", "late-night", "contemplative"],
+    "searchUrl": "https://open.spotify.com/search/Kind%20of%20Blue%20Miles%20Davis"
+  },
+  {
+    "id": "alb-10",
+    "title": "Portrait in Jazz",
+    "artist": "Bill Evans Trio",
+    "recognitionTier": "medium",
+    "similarArtists": ["Miles Davis", "Ahmad Jamal", "Brad Mehldau"],
+    "genre": "jazz",
+    "vibes": ["intimate", "contemplative", "warm"],
+    "searchUrl": "https://open.spotify.com/search/Portrait%20in%20Jazz%20Bill%20Evans"
+  },
+  {
+    "id": "alb-11",
+    "title": "Promises",
+    "artist": "Floating Points, Pharoah Sanders & The London Symphony Orchestra",
+    "recognitionTier": "low",
+    "similarArtists": ["Alice Coltrane", "Kamasi Washington", "Nala Sinephro"],
+    "genre": "jazz",
+    "vibes": ["atmospheric", "contemplative", "emotional"],
+    "searchUrl": "https://open.spotify.com/search/Promises%20Floating%20Points%20Pharoah%20Sanders"
+  },
+  {
+    "id": "alb-12",
+    "title": "To Pimp a Butterfly",
+    "artist": "Kendrick Lamar",
+    "recognitionTier": "high",
+    "similarArtists": ["D'Angelo", "Thundercat", "Little Simz"],
+    "genre": "hip-hop",
+    "vibes": ["groovy", "emotional", "ambitious"],
+    "searchUrl": "https://open.spotify.com/search/To%20Pimp%20a%20Butterfly%20Kendrick%20Lamar"
+  },
+  {
+    "id": "alb-13",
+    "title": "Sometimes I Might Be Introvert",
+    "artist": "Little Simz",
+    "recognitionTier": "medium",
+    "similarArtists": ["Kendrick Lamar", "Cleo Sol", "Loyle Carner"],
+    "genre": "hip-hop",
+    "vibes": ["ambitious", "warm", "soulful"],
+    "searchUrl": "https://open.spotify.com/search/Sometimes%20I%20Might%20Be%20Introvert%20Little%20Simz"
+  },
+  {
+    "id": "alb-14",
+    "title": "Madvillainy",
+    "artist": "Madvillain",
+    "recognitionTier": "medium",
+    "similarArtists": ["MF DOOM", "Madlib", "Earl Sweatshirt"],
+    "genre": "hip-hop",
+    "vibes": ["raw", "experimental", "late-night"],
+    "searchUrl": "https://open.spotify.com/search/Madvillainy%20Madvillain"
+  },
+  {
+    "id": "alb-15",
+    "title": "Dragon New Warm Mountain I Believe in You",
+    "artist": "Big Thief",
+    "recognitionTier": "medium",
+    "similarArtists": ["Adrianne Lenker", "MJ Lenderman", "Waxahatchee"],
+    "genre": "indie folk",
+    "vibes": ["warm", "intimate", "daytime"],
+    "searchUrl": "https://open.spotify.com/search/Dragon%20New%20Warm%20Mountain%20Big%20Thief"
+  },
+  {
+    "id": "alb-16",
+    "title": "Songs",
+    "artist": "Adrianne Lenker",
+    "recognitionTier": "low",
+    "similarArtists": ["Big Thief", "Phoebe Bridgers", "Nick Drake"],
+    "genre": "indie folk",
+    "vibes": ["intimate", "melancholic", "raw"],
+    "searchUrl": "https://open.spotify.com/search/Songs%20Adrianne%20Lenker"
+  }
+]
