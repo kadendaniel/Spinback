@@ -82,6 +82,10 @@ not required for the demo.
 The free web service is suitable for a portfolio demo, not production. Render
 spins it down after 15 minutes without traffic; the first request after that can
 take about a minute while it wakes. The app does not require a database.
+Free service hours are included, but excess build-pipeline minutes or outbound
+bandwidth may incur charges if a payment method is attached; otherwise Render
+may suspend builds or services at the limit. Check workspace usage and billing
+before deploying if you need a strict zero-cost setup.
 Recommendation requests are limited to five per client IP per 15 minutes in
 process memory; those limits reset when the service restarts or wakes from
 idle. This is a basic hobby-demo safeguard, not production-grade abuse
