@@ -4,6 +4,8 @@ Spinback recommends what to listen to next based on an album you like and what
 you liked about it. Search Apple’s album catalog to choose a specific release,
 then Gemini finds wider-catalog recommendations and explains each match.
 
+**Live demo:** [spinback-album-recommender.onrender.com](https://spinback-album-recommender.onrender.com)
+
 ## Run locally
 
 1. Install Node.js 22 or newer.
@@ -58,6 +60,8 @@ The previous rule-based recommender is still in `src/logic/recommend.js` as a
 useful comparison point. It applied fixed artist, genre, vibe, and popularity
 rules. The current UI instead asks Gemini to interpret natural-language taste;
 Apple's catalog verifies the resulting album identities and provides artwork.
+The earlier Last.fm version is preserved at the
+[`lastfm-enrichment-checkpoint` tag](https://github.com/kadendaniel/Spinback/tree/lastfm-enrichment-checkpoint).
 
 ## Model, costs, and privacy
 
@@ -74,7 +78,7 @@ and [terms](https://ai.google.dev/gemini-api/docs/terms) before deployment.
 ## Public demo on Render
 
 The repository includes a Render Blueprint in `render.yaml`. Connect the
-GitHub repository in Render, create a Blueprint from the feature branch, and
+GitHub repository in Render, create a Blueprint from the `main` branch, and
 provide `GEMINI_API_KEY` as a secret when prompted. The key stays in Render's
 environment and is never part of the repository. The optional Last.fm key is
 not required for the demo.
