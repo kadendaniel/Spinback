@@ -1,5 +1,3 @@
-import albums from '../data/albums.json'
-
 // returns new array of albums from allAlbums that exclude 
 // listened to albums and the seed album 
 export function getEligibleAlbums(allAlbums, seedAlbum, listenedIds) {

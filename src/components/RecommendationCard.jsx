@@ -1,12 +1,4 @@
-function formatMatchType(matchType) {
-  if (!matchType) return "Match";
-  if (matchType === "combo-genre-similar-artist") return "Genre + Artist";
-
-  return matchType
-    .split("-")
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join(" ");
-}
+import AlbumArtwork from "./AlbumArtwork";
 
 export default function RecommendationCard({
   rec,
@@ -14,28 +6,40 @@ export default function RecommendationCard({
   onToggleListened,
   seedVibes = [],
 }) {
-  const isFallback = rec.matchType?.startsWith("fallback");
   const seedVibeSet = new Set(seedVibes);
   const vibes = Array.isArray(rec.vibes) ? rec.vibes : [];
 
   return (
     <li className={`rec-card ${isListened ? "rec-card--listened" : ""}`}>
-      <div className="rec-card__header">
-        <div className="rec-card__titles">
-          <h3 className="rec-card__title">{rec.title}</h3>
-          <p className="rec-card__artist">{rec.artist}</p>
+      <div className="rec-card__top">
+        {rec.itunesUrl ? (
+          <a
+            className="rec-card__artwork-link"
+            href={rec.itunesUrl}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`Open ${rec.title} by ${rec.artist} in Apple Music`}
+          >
+            <AlbumArtwork album={rec} size="card" />
+          </a>
+        ) : (
+          <AlbumArtwork album={rec} size="card" />
+        )}
+
+        <div className="rec-card__information">
+          <div className="rec-card__header">
+            <div className="rec-card__titles">
+              <h3 className="rec-card__title">{rec.title}</h3>
+              <p className="rec-card__artist">{rec.artist}</p>
+            </div>
+          </div>
+
+          <div className="rec-card__meta">
+            {rec.year && <span>{rec.year}</span>}
+            {rec.genre && <span>{rec.genre}</span>}
+            {rec.recognitionTier && <span>Tier: {rec.recognitionTier}</span>}
+          </div>
         </div>
-
-        <span
-          className={`badge ${isFallback ? "badge--fallback" : "badge--direct"}`}
-        >
-          {formatMatchType(rec.matchType)}
-        </span>
-      </div>
-
-      <div className="rec-card__meta">
-        <span>Genre: {rec.genre}</span>
-        {rec.recognitionTier && <span>Tier: {rec.recognitionTier}</span>}
       </div>
 
       {vibes.length > 0 && (
@@ -59,11 +63,24 @@ export default function RecommendationCard({
         </div>
       )}
 
-      <div className="rec-card__footer">
-        <span className="status-label">
-          {isListened ? "Marked as listened" : "Unheard pick"}
-        </span>
+      {rec.reason && <p className="rec-card__reason">{rec.reason}</p>}
 
+      <div className="rec-card__footer">
+        <div className="rec-card__footer-heading">
+          <span className="status-label">
+            {isListened ? "Marked as listened" : "Unheard pick"}
+          </span>
+          {rec.itunesUrl && (
+            <a
+              className="rec-card__apple-link"
+              href={rec.itunesUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Open in Apple Music
+            </a>
+          )}
+        </div>
         <button
           type="button"
           className={`toggle-btn ${isListened ? "toggle-btn--active" : ""}`}

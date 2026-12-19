@@ -82,7 +82,7 @@ function cleanTagList(tags = []) {
 
 function parseListenerCount(value) {
   if (typeof value === "number") {
-    return Number.isFinite(value) && value > 0 ? parsed : null;
+    return Number.isFinite(value) && value > 0 ? value : null;
   }
   if (typeof value === "string") {
     const parsed = Number(value.replace(/,/g, "").trim());
@@ -107,21 +107,22 @@ export function listenersToTier(
  * deriving `recognitionTier` directly from Last.fm listener count.
  */
 export function normalizeExternalAlbum({
-  spotifyAlbum,
+  sourceAlbum,
   enrichment = {},
   similarArtists = [],
 }) {
-  const id = spotifyAlbum?.id
-    ? `spotify:${spotifyAlbum.id}`
-    : cleanString(enrichment.id, `custom-${Date.now()}`);
+  const id = cleanString(
+    sourceAlbum?.id ?? enrichment.id,
+    `custom-${Date.now()}`
+  );
   
   const title = cleanString(
-    spotifyAlbum?.name ?? enrichment.title,
+    sourceAlbum?.title ?? enrichment.title,
     "Untitled Album"
   );
 
   const artist = cleanString(
-    spotifyAlbum?.artists?.[0]?.name ?? enrichment.artist,
+    sourceAlbum?.artist ?? enrichment.artist,
     "Unknown Artist"
   );
 
@@ -151,7 +152,7 @@ export function normalizeExternalAlbum({
     rawTags.find((tag) => !VIBE_TAGS.has(tag)) ||
     "general"; 
 
-  const genre = [
+  const genres = [
     ...new Set([
       ...(primaryGenre !== "general" ? [primaryGenre] : []),
       ...explicitGenres,
@@ -181,13 +182,19 @@ export function normalizeExternalAlbum({
   const safeSimilarArtists = Array.isArray(similarArtists)
     ? [...new Set(similarArtists.map((a) => cleanString(a)).filter(Boolean))]
     : [];
+  const releaseDate =
+    typeof sourceAlbum?.releaseDate === "string" ? sourceAlbum.releaseDate : null;
     
   return {
     id,
     title,
     artist,
+    artworkUrl: sourceAlbum?.artworkUrl ?? null,
+    itunesUrl: sourceAlbum?.itunesUrl ?? null,
+    releaseDate,
+    year: releaseDate?.slice(0, 4) ?? null,
     genre: primaryGenre,
-    genre,
+    genres,
     vibes,
     recognitionTier,
     similarArtists: safeSimilarArtists,
