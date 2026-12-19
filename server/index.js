@@ -1,9 +1,11 @@
 import { createServer } from "node:http";
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
+import { isIP } from "node:net";
 import { extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { MusicCatalogError, searchItunesAlbums } from "./itunes.js";
+import { createRateLimiter } from "./rateLimit.js";
 import { createRecommendations, RecommendationError } from "./recommendations.js";
 
 const projectRoot = fileURLToPath(new URL("../", import.meta.url));
@@ -14,6 +16,7 @@ if (existsSync(envPath)) {
 
 const distPath = resolve(projectRoot, "dist");
 const indexPath = resolve(distPath, "index.html");
+const recommendationRateLimit = createRateLimiter();
 const mimeTypes = {
   ".css": "text/css; charset=utf-8",
   ".html": "text/html; charset=utf-8",
@@ -50,6 +53,25 @@ async function readJsonBody(request) {
 async function handleRecommendationRequest(request, response) {
   if (request.method !== "POST") {
     sendJson(response, 405, { error: "Use POST to request album recommendations." });
+    return;
+  }
+
+  const forwardedFor = request.headers["x-forwarded-for"];
+  const forwardedClient =
+    process.env.NODE_ENV === "production" && typeof forwardedFor === "string"
+      ? forwardedFor.split(",").at(-1)?.trim()
+      : undefined;
+  const clientAddress =
+    forwardedClient && isIP(forwardedClient)
+      ? forwardedClient
+      : request.socket.remoteAddress ?? "unknown";
+  const retryAfterSeconds = recommendationRateLimit(clientAddress);
+  if (retryAfterSeconds !== null) {
+    response.writeHead(429, {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": String(retryAfterSeconds),
+    });
+    response.end(JSON.stringify({ error: "Too many recommendation requests. Please try again later." }));
     return;
   }
 
@@ -153,7 +175,7 @@ const server = createServer(async (request, response) => {
 
 const port = Number(process.env.PORT ?? 3001);
 const host =
-  process.env.HOST ?? (process.env.NODE_ENV === "production" ? "::" : "127.0.0.1");
+  process.env.HOST ?? (process.env.NODE_ENV === "production" ? "0.0.0.0" : "127.0.0.1");
 server.listen(port, host, () => {
   console.log(`Spinback API listening on port ${port} (${host})`);
 });

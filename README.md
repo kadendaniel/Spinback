@@ -71,6 +71,22 @@ used to improve Google's products. Avoid entering sensitive personal
 information. Review the current [pricing](https://ai.google.dev/gemini-api/docs/pricing)
 and [terms](https://ai.google.dev/gemini-api/docs/terms) before deployment.
 
+## Public demo on Render
+
+The repository includes a Render Blueprint in `render.yaml`. Connect the
+GitHub repository in Render, create a Blueprint from the feature branch, and
+provide `GEMINI_API_KEY` as a secret when prompted. The key stays in Render's
+environment and is never part of the repository. The optional Last.fm key is
+not required for the demo.
+
+The free web service is suitable for a portfolio demo, not production. Render
+spins it down after 15 minutes without traffic; the first request after that can
+take about a minute while it wakes. The app does not require a database.
+Recommendation requests are limited to five per client IP per 15 minutes in
+process memory; those limits reset when the service restarts or wakes from
+idle. This is a basic hobby-demo safeguard, not production-grade abuse
+protection.
+
 ## Development and checks
 
 - `npm run dev` starts the Node API and Vite frontend.
@@ -81,4 +97,6 @@ and [terms](https://ai.google.dev/gemini-api/docs/terms) before deployment.
 - `npm run build` creates the production frontend in `dist`.
 - Set `GEMINI_API_KEY` in the host's private environment and run `npm start` to
   serve both the built frontend and API from one Node process.
+- The production server binds to `0.0.0.0` by default for hosted deployments;
+  local development keeps the API bound to `127.0.0.1`.
 - GitHub Actions runs tests, lint, and build on every push and pull request.
